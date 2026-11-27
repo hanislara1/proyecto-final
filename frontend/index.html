@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Le dice al navegador que este archivo usa HTML5 -->
+<html lang="es">
+<!-- lang="es": el idioma de la página es español -->
+<head>
+  <meta charset="UTF-8">
+  <!-- charset: permite tildes y la letra ñ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- viewport: hace que la página se adapte al celular -->
+  <title>FORJA | Implementos de gimnasio</title>
+  <!-- Fuentes de Google: Barlow Condensed (títulos) y Barlow (texto) -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Conecta el archivo CSS (los estilos) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO: logo, buscador y botón del carrito -->
+  <header class="header">
+    <a class="logo" href="#">FORJA</a>
+    <!-- input de búsqueda: el JS lo lee con el id "buscador" -->
+    <input id="buscador" class="buscador" type="search" placeholder="Buscar mancuernas, ligas, ropa...">
+    <!-- botón del carrito; el span muestra cuántos productos hay -->
+    <button id="btnCarrito" class="btn-carrito">Carrito <span id="contador">0</span></button>
+  </header>
+
+  <!-- HERO: primera pantalla que ve el cliente -->
+  <section class="hero">
+    <h1>Entrena pesado.<br>Compra fácil.</h1>
+    <p>Mancuernas, ligas, ropa y accesorios con envío a toda Colombia.</p>
+    <a class="btn" href="#tienda">Ver productos</a>
+  </section>
+
+  <!-- TIENDA: filtros + cuadrícula de productos -->
+  <main id="tienda" class="tienda">
+    <div class="barra">
+      <!-- Los botones de categoría se crean desde JavaScript -->
+      <div id="filtros" class="filtros"></div>
+      <!-- Menú para ordenar por precio -->
+      <select id="orden" class="orden">
+        <option value="defecto">Ordenar</option>
+        <option value="menor">Precio: menor a mayor</option>
+        <option value="mayor">Precio: mayor a menor</option>
+      </select>
+    </div>
+    <!-- Aquí JavaScript dibuja las tarjetas de producto -->
+    <div id="productos" class="grid"></div>
+  </main>
+
+  <!-- CARRITO LATERAL: se desliza desde la derecha -->
+  <aside id="panelCarrito" class="panel">
+    <div class="panel-top">
+      <h2>Tu carrito</h2>
+      <button id="cerrar" class="cerrar" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="listaCarrito" class="lista"></div>
+    <div class="panel-pie">
+      <p>Total: <strong id="total">$0</strong></p>
+      <button id="btnVaciar" class="btn btn-claro">Vaciar</button>
+      <button id="btnPagar" class="btn">Pagar</button>
+    </div>
+  </aside>
+  <!-- Fondo oscuro detrás del carrito -->
+  <div id="fondo" class="fondo"></div>
+
+  <!-- Mensaje flotante (toast) -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Conecta el JavaScript (al final, para que el HTML ya exista) -->
+  <script src="app.js"></script>
+</body>
+</html>
