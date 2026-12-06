@@ -12,9 +12,13 @@ const express = require("express");
 const productosRouter = require("./routers/productos.routes");
 const categoriasRouter = require("./routers/categorias.routes");
 const authRouter = require("./routers/auth.routes");
+const cors = require("cors");
 
 const app = express();
 const PORT = 3000;
+
+// Configuración de CORS para permitir solicitudes desde el frontend
+app.use(cors());
 
 app.use(express.json());
 

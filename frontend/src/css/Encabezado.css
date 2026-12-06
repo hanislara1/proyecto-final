@@ -1,0 +1,193 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600&display=swap");
+
+.encabezado {
+  --hierro: #1b1f24;
+  --cemento: #e6e7e4;
+  --magnesio: #f7f7f5;
+  --pista: #2f54eb;
+  --pista-oscuro: #2342c4;
+  --borde: #d6d8d3;
+
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(247, 247, 245, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borde);
+  font-family: "Barlow", system-ui, sans-serif;
+}
+
+.encabezado *,
+.encabezado *::before,
+.encabezado *::after {
+  box-sizing: border-box;
+}
+
+.encabezado-contenido {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  height: 4.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Logo */
+.encabezado .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 0;
+  background: transparent;
+  padding: 0.25rem;
+  cursor: pointer;
+  color: var(--hierro);
+}
+
+.logo-icono {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 8px;
+  background: var(--pista);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.logo-texto {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 800;
+  font-size: 1.7rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Navegación */
+.encabezado .nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.encabezado .nav-boton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--hierro);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.encabezado .nav-boton:hover {
+  background: var(--cemento);
+}
+
+/* Pantalla actual: subrayado azul */
+.encabezado .nav-boton.activo {
+  color: var(--pista);
+}
+
+.encabezado .nav-boton.activo::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--pista);
+}
+
+.nav-separador {
+  width: 1px;
+  height: 1.5rem;
+  background: var(--borde);
+  margin: 0 0.5rem;
+}
+
+.nav-nombre {
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Acción principal (Registrarse) */
+.encabezado .nav-boton--principal {
+  background: var(--pista);
+  color: #fff;
+}
+
+.encabezado .nav-boton--principal:hover {
+  background: var(--pista-oscuro);
+}
+
+.encabezado .nav-boton--principal.activo {
+  color: #fff;
+}
+
+.encabezado .nav-boton--principal.activo::after {
+  display: none;
+}
+
+/* Salir: discreto */
+.encabezado .nav-boton--salir {
+  color: #5d625f;
+}
+
+.encabezado .nav-boton--salir:hover {
+  color: #b42318;
+  background: #fbeceb;
+}
+
+/* Foco visible para teclado */
+.encabezado button:focus-visible {
+  outline: 2px solid var(--pista);
+  outline-offset: 2px;
+}
+
+/* Móvil: solo iconos para que todo quepa */
+@media (max-width: 700px) {
+  .encabezado-contenido {
+    padding: 0 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .logo-texto {
+    font-size: 1.35rem;
+  }
+
+  .encabezado .nav-boton {
+    padding: 0.6rem;
+    font-size: 1.1rem;
+  }
+
+  .nav-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .encabezado .nav-boton.activo::after {
+    left: 0.6rem;
+    right: 0.6rem;
+  }
+
+  .nav-separador {
+    margin: 0 0.15rem;
+  }
+}

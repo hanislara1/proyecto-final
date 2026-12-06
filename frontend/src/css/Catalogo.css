@@ -1,0 +1,74 @@
+/* Título y filtro */
+.titulo-seccion {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.titulo-seccion h1 {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 800;
+  font-size: 2.4rem;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0;
+  color: #1b1f24;
+}
+
+.filtro {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #e6e7e4;
+  border-radius: 8px;
+  padding: 0 0.75rem;
+  height: 2.5rem;
+  color: #2f54eb;
+}
+
+.filtro select {
+  border: 0;
+  background: transparent;
+  font-family: "Barlow", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1b1f24;
+  cursor: pointer;
+  height: 100%;
+}
+
+.filtro select:focus-visible {
+  outline: 2px solid #2f54eb;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Rejilla de productos */
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+/* Mensajes de carga, vacío y error */
+.aviso {
+  font-family: "Barlow", system-ui, sans-serif;
+  font-weight: 500;
+  color: #5d625f;
+  padding: 1rem 0;
+}
+
+.alerta {
+  font-family: "Barlow", system-ui, sans-serif;
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.alerta.error {
+  background: #fbeceb;
+  color: #b42318;
+}
