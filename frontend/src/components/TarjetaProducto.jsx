@@ -2,7 +2,7 @@ import { FaTag } from "react-icons/fa";
 import "../css/Tarjeta.css";
 
 function TarjetaProducto({ producto }) {
-  const { nombre, precio, stock, categoria } = producto;
+  const { nombre, precio, stock, categoria, imagen } = producto;
 
   // Etiqueta según el stock
   let etiqueta = "Disponible";
@@ -18,6 +18,17 @@ function TarjetaProducto({ producto }) {
 
   return (
     <article className="tarjeta">
+      {imagen ? (
+        <img
+          className="tarjeta-imagen"
+          src={`/imagenes/${imagen}`}
+          alt={nombre}
+          loading="lazy"
+        />
+      ) : (
+        <div className="tarjeta-imagen sin-imagen">Sin imagen</div>
+      )}
+
       <p className="tarjeta-categoria">
         <FaTag /> {categoria ?? "Sin categoría"}
       </p>

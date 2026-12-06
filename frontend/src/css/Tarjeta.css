@@ -80,3 +80,21 @@
   background: #fbeceb;
   color: #b42318;
 }
+
+.tarjeta-imagen {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.sin-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9eaee;
+  color: #777;
+  font-size: 0.9rem;
+}
