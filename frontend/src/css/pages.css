@@ -1,4 +1,4 @@
-/* Título y filtro */
+/* Catalogo css */
 .titulo-seccion {
   display: flex;
   align-items: flex-end;
@@ -72,3 +72,4 @@
   background: #fbeceb;
   color: #b42318;
 }
+

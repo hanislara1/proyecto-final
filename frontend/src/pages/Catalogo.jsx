@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { FaFilter } from "react-icons/fa";
 import { pedir } from "../api.js";
 import TarjetaProducto from "../components/TarjetaProducto.jsx";
-import "../css/Catalogo.css";
+import "../css/pages.css";
 
 function Catalogo() {
   const [productos, setProductos] = useState([]);

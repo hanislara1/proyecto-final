@@ -7,7 +7,7 @@ import {
   FaBoxOpen,
   FaSignOutAlt
 } from "react-icons/fa";
-import "../css/Encabezado.css";
+import "../css/components.css";
 
 function Encabezado({ vista, usuario, onNavegar, onCerrarSesion }) {
   // Marca con la clase "activo" el botón de la pantalla actual

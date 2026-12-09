@@ -1,5 +1,5 @@
 import { FaTag } from "react-icons/fa";
-import "../css/Tarjeta.css";
+import "../css/components.css";
 
 function TarjetaProducto({ producto }) {
   const { nombre, precio, stock, categoria, imagen } = producto;
