@@ -33,7 +33,9 @@ export async function pedir(ruta, metodo = "GET", datos = null) {
   };
 
   // Si hay datos para enviar, van en el body como JSON
-  if (datos) {
+  if (datos instanceof FormData) {
+    opciones.body = datos; // el navegador pone el Content-Type con su boundary
+  } else if (datos) {
     opciones.headers["Content-Type"] = "application/json";
     opciones.body = JSON.stringify(datos);
   }

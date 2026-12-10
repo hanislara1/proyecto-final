@@ -49,7 +49,7 @@ if (categoria_id !== undefined && categoria_id !== null && !Number.isInteger(cat
 
     // crear producto
     async function crearProducto(req, res) {
-        const body = req.body || {};
+        const body = leerBody(req);
         const errorValidacion = validarProducto(body);
         if (errorValidacion) {
             return res.status(400).json({ error: errorValidacion });
@@ -74,23 +74,35 @@ if (categoria_id !== undefined && categoria_id !== null && !Number.isInteger(cat
             res.status(500).json({ error: "Error al crear el producto" });
         }}
 
+function leerBody(req) {
+    const b = req.body || {};
+    return {
+        ...b,
+        precio: b.precio === undefined || b.precio === "" ? undefined : Number(b.precio),
+        stock: b.stock === undefined || b.stock === "" ? undefined : Number(b.stock),
+        categoria_id: b.categoria_id === undefined || b.categoria_id === "" || b.categoria_id === null
+            ? null
+            : Number(b.categoria_id)
+    };
+}
+
         // actualizar producto
         async function actualizarProducto(req, res) {
             const{id} = req.params;
-            const body = req.body || {};
+            const body = leerBody(req);
             const errorValidacion = validarProducto(body);
             if (errorValidacion) {
                 return res.status(400).json({ error: errorValidacion });
             }
 
             const { nombre, precio, stock } = body;
-            const imagen = body.imagen ?? null;
+            const imagen = req.file ? req.file.filename : null;
             const categoriaId = body.categoria_id ?? null;
 
             try {
                 const [resultado] = await pool.query(
-        "UPDATE productos SET nombre = ?, precio = ?, stock = ?, imagen = ?, id_categoria = ? WHERE id_producto = ?",
-                [nombre, precio, stock, imagen, categoriaId, id]
+            "UPDATE productos SET nombre = ?, precio = ?, stock = ?, imagen = COALESCE(?, imagen), id_categoria = ? WHERE id_producto = ?",
+        [nombre, precio, stock, imagen, categoriaId, id]
                 );
                 if (resultado.affectedRows === 0) {
                     return res.status(404).json({ error: "Producto no encontrado" });

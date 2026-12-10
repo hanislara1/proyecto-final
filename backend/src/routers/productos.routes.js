@@ -7,6 +7,7 @@ const{
     eliminarProducto
 } = require("../controllers/productos.controller");
 const { verificarToken } = require("../middlewares/auth.middleware");
+const {subirImagen} = require("../middlewares/imagen.middleware");
 
 const router = express.Router();
 
@@ -15,8 +16,8 @@ router.get("/:id", buscarProducto);
 
 // Rutas protegidas con middleware de autenticación
 
-router.post("/", verificarToken, crearProducto);
-router.put("/:id", verificarToken, actualizarProducto);
+router.post("/", verificarToken, subirImagen, crearProducto);
+router.put("/:id", verificarToken, subirImagen, actualizarProducto);
 router.delete("/:id", verificarToken, eliminarProducto);   
 
 module.exports = router;
