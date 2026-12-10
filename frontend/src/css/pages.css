@@ -1,4 +1,23 @@
-/* Catalogo css */
+/* ===== Variables ===== */
+.panel,
+.admin {
+  --azul: #2447e8;
+  --azul-oscuro: #1b38c0;
+  --azul-claro: #e8edff;
+  --fondo-tarjeta: #f7f7f5;
+  --borde: #e2e2de;
+  --texto: #1b1f24;
+  --texto-suave: #6b6b6b;
+  --rojo: #c62828;
+  --rojo-claro: #fdecec;
+  --verde: #1b7a43;
+  --verde-claro: #e6f6ec;
+  --fuente-titulo: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --fuente-texto: "Barlow", system-ui, sans-serif;
+}
+
+
+/* ===== Títulos ===== */
 .titulo-seccion {
   display: flex;
   align-items: flex-end;
@@ -8,7 +27,8 @@
   margin-bottom: 1.25rem;
 }
 
-.titulo-seccion h1 {
+.titulo-seccion h1,
+.admin h1 {
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
   font-weight: 800;
   font-size: 2.4rem;
@@ -18,6 +38,8 @@
   color: #1b1f24;
 }
 
+
+/* ===== Catálogo ===== */
 .filtro {
   display: flex;
   align-items: center;
@@ -46,14 +68,14 @@
   border-radius: 4px;
 }
 
-/* Rejilla de productos */
 .catalogo {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
   gap: 1rem;
 }
 
-/* Mensajes de carga, vacío y error */
+
+/* ===== Avisos y alertas ===== */
 .aviso {
   font-family: "Barlow", system-ui, sans-serif;
   font-weight: 500;
@@ -73,38 +95,61 @@
   color: #b42318;
 }
 
-/* Login */
-.panel {
-  --azul: #2447e8;
-  --azul-oscuro: #1b38c0;
-  --azul-claro: #e8edff;
-  --fondo-tarjeta: #f7f7f5;
-  --borde: #e2e2de;
-  --texto: #1a1a1a;
-  --texto-suave: #6b6b6b;
-  --rojo: #c62828;
-  --rojo-claro: #fdecec;
+.panel .alerta,
+.admin .alerta {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  border-radius: 10px;
 }
 
-/* ===== Tarjeta principal ===== */
+.formulario .alerta {
+  margin: 0;
+}
+
+.panel .alerta.error,
+.admin .alerta.error {
+  color: var(--rojo);
+  background: var(--rojo-claro);
+  border: 1px solid #f5c2c2;
+}
+
+.panel .alerta.info,
+.admin .alerta.info {
+  color: var(--azul-oscuro);
+  background: var(--azul-claro);
+  border: 1px solid #cdd7ff;
+}
+
+.panel .alerta.ok,
+.admin .alerta.ok {
+  color: var(--verde);
+  background: var(--verde-claro);
+  border: 1px solid #bfe5cd;
+}
+
+
+/* ===== Panel (login / registro) ===== */
 .panel {
   width: 100%;
   max-width: 420px;
   margin: 48px auto;
   padding: 36px 32px;
+  font-family: var(--fuente-texto);
   background: var(--fondo-tarjeta);
   border: 1px solid var(--borde);
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(36, 71, 232, 0.08);
 }
 
-/* ===== Título con icono ===== */
 .panel h1 {
   display: flex;
   align-items: center;
   gap: 12px;
   margin: 0 0 24px;
-  font-size: 2rem;
+  font-family: var(--fuente-titulo);
+  font-weight: 800;
+  font-size: 2.2rem;
   line-height: 1;
   text-transform: uppercase;
   color: var(--texto);
@@ -119,97 +164,6 @@
   border-radius: 10px;
 }
 
-/* ===== Formulario ===== */
-.formulario {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.formulario label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--texto);
-}
-
-.formulario input {
-  padding: 12px 14px;
-  font: inherit;
-  font-weight: 400;
-  color: var(--texto);
-  background: #fff;
-  border: 1.5px solid var(--borde);
-  border-radius: 10px;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.formulario input:hover {
-  border-color: #c9c9c4;
-}
-
-.formulario input:focus {
-  border-color: var(--azul);
-  box-shadow: 0 0 0 4px var(--azul-claro);
-}
-
-/* ===== Botón principal ===== */
-.panel .boton {
-  margin-top: 4px;
-  padding: 13px 16px;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #fff;
-  background: var(--azul);
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
-}
-
-.panel .boton:hover:not(:disabled) {
-  background: var(--azul-oscuro);
-  box-shadow: 0 6px 16px rgba(36, 71, 232, 0.3);
-}
-
-.panel .boton:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.panel .boton:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-
-/* ===== Alertas ===== */
-.panel .alerta {
-  margin: 0 0 16px;
-  padding: 10px 14px;
-  font-size: 0.9rem;
-  border-radius: 10px;
-}
-
-.formulario .alerta {
-  margin: 0;
-}
-
-.panel .alerta.error {
-  color: var(--rojo);
-  background: var(--rojo-claro);
-  border: 1px solid #f5c2c2;
-}
-
-.panel .alerta.info {
-  color: var(--azul-oscuro);
-  background: var(--azul-claro);
-  border: 1px solid #cdd7ff;
-}
-
-/* ===== "¿No tienes cuenta?" ===== */
 .panel .cambio {
   margin: 22px 0 0;
   padding-top: 18px;
@@ -234,17 +188,27 @@
   text-decoration: underline;
 }
 
-/* ===== Celulares ===== */
-@media (max-width: 480px) {
-  .panel {
-    margin: 24px 16px;
-    padding: 28px 22px;
-    width: auto;
-  }
+.panel > .boton {
+  width: 100%;
 }
 
 
-/* Registro */
+/* ===== Formularios ===== */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+
 .formulario small {
   font-size: 0.8rem;
   font-weight: 400;
@@ -252,24 +216,36 @@
   color: var(--texto-suave);
 }
 
-/* ===== Alerta de éxito (Cuenta creada) ===== */
-.panel .alerta.ok {
-  --verde: #1b7a43;
-  color: var(--verde);
-  background: #e6f6ec;
-  border: 1px solid #bfe5cd;
+.formulario .fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
 }
 
-/* ===== Botón suelto dentro del panel (pantalla "Cuenta creada") ===== */
-.panel > .boton {
+.formulario input:not([type="file"]),
+.formulario select {
   width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--texto);
+  background-color: #fff;
+  border: 1.5px solid var(--borde);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/* ===== Corrección de fuente y autocompletado de Chrome ===== */
-.panel,
-.panel input,
-.panel button {
-  font-family: inherit;
+.formulario input:not([type="file"]):hover,
+.formulario select:hover {
+  border-color: #c9c9c4;
+}
+
+.formulario input:not([type="file"]):focus,
+.formulario select:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 4px var(--azul-claro);
 }
 
 .formulario input:-webkit-autofill,
@@ -279,7 +255,75 @@
   caret-color: #1a1a1a;
 }
 
+/* Select con flecha propia */
+.formulario select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%232447e8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
 
+
+/* ===== Botones ===== */
+.panel .boton,
+.admin .boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 13px 20px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--azul);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+.panel .boton:hover:not(:disabled),
+.admin .boton:hover:not(:disabled) {
+  background: var(--azul-oscuro);
+  box-shadow: 0 6px 16px rgba(36, 71, 232, 0.3);
+}
+
+.panel .boton:active:not(:disabled),
+.admin .boton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.panel .boton:disabled,
+.admin .boton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.panel .boton:focus-visible,
+.admin .boton:focus-visible,
+.icono:focus-visible {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 2px;
+}
+
+.admin .boton.secundario {
+  color: var(--texto);
+  background: #fff;
+  border: 1.5px solid var(--borde);
+}
+
+.admin .boton.secundario:hover:not(:disabled) {
+  background: #eeefec;
+  box-shadow: none;
+}
+
+
+/* ===== Campo de imagen ===== */
 .campo-imagen {
   display: flex;
   flex-direction: column;
@@ -289,12 +333,30 @@
 .campo-imagen-titulo {
   font-size: 0.9rem;
   font-weight: 600;
+  color: var(--texto);
 }
 
 .campo-imagen-cuerpo {
   display: flex;
   align-items: center;
   gap: 16px;
+  padding: 14px;
+  background: #fff;
+  border: 1.5px dashed #cfd2da;
+  border-radius: 12px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.campo-imagen-cuerpo:hover {
+  border-color: var(--azul);
+  background: #fbfcff;
+}
+
+.campo-imagen-cuerpo > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 }
 
 .vista-previa {
@@ -303,7 +365,7 @@
   flex-shrink: 0;
   object-fit: cover;
   border-radius: 10px;
-  border: 1.5px solid #e2e2de;
+  border: 1.5px solid var(--borde);
   background: #fff;
 }
 
@@ -316,8 +378,14 @@
   background: #e9eaee;
 }
 
+.vista-previa.vacia {
+  font-size: 1.6rem;
+}
+
 .campo-imagen input[type="file"] {
-  font-size: 0.9rem;
+  max-width: 100%;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
 }
 
 .campo-imagen input[type="file"]::file-selector-button {
@@ -330,16 +398,258 @@
   border: none;
   border-radius: 8px;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
 .campo-imagen input[type="file"]::file-selector-button:hover {
   background: #d6deff;
 }
 
+
+/* ===== Admin: formulario ===== */
+.admin {
+  width: 100%;
+  font-family: var(--fuente-texto);
+  color: var(--texto);
+}
+
+.admin h1 {
+  margin-bottom: 1.5rem;
+}
+
+.admin .panel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0 0 2rem;
+  padding: 28px 32px 30px;
+}
+
+.admin .panel h2 {
+  position: relative;
+  margin: 0 0 4px;
+  padding-left: 14px;
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--texto);
+}
+
+.admin .panel h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--azul);
+}
+
+.admin .formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+  align-items: end;
+}
+
+.admin .formulario > h2,
+.admin .formulario > label:first-of-type,
+.admin .formulario > .campo-imagen,
+.admin .formulario > .alerta,
+.admin .formulario > .acciones {
+  grid-column: 1 / -1;
+}
+
+.admin .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--borde);
+}
+
+.admin .acciones .boton {
+  margin-top: 0;
+}
+
+
+/* ===== Admin: tabla ===== */
+.tabla-contenedor {
+  box-sizing: border-box;
+  width: 100%;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(36, 71, 232, 0.06);
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--fuente-texto);
+  font-size: 0.95rem;
+  color: var(--texto);
+}
+
+.tabla th {
+  padding: 14px 16px;
+  text-align: left;
+  white-space: nowrap;
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave);
+  background: var(--fondo-tarjeta);
+  border-bottom: 1px solid var(--borde);
+}
+
+.tabla td {
+  padding: 12px 16px;
+  vertical-align: middle;
+  border-bottom: 1px solid #efefec;
+}
+
+.tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla tbody tr {
+  transition: background 0.15s;
+}
+
+.tabla tbody tr:hover {
+  background: #f9faff;
+}
+
+.tabla td:nth-child(2) {
+  font-weight: 600;
+}
+
+.tabla td:nth-child(3) {
+  color: var(--texto-suave);
+}
+
+.tabla td:nth-child(4) {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Precio y stock a la derecha */
+.tabla th:nth-child(4),
+.tabla th:nth-child(5),
+.tabla td:nth-child(4),
+.tabla td:nth-child(5) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabla th:last-child,
+.tabla td:last-child {
+  text-align: center;
+}
+
 .miniatura {
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  border-radius: 8px;
   display: block;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: #fff;
+  font-size: 0.6rem;
+  line-height: 1.1;
+  color: var(--texto-suave);
+}
+
+.miniatura.vacia {
+  font-size: 1.1rem;
+}
+
+.celda-acciones {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 0.9rem;
+  color: var(--azul);
+  background: var(--azul-claro);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+
+.icono:hover {
+  color: #fff;
+  background: var(--azul);
+}
+
+.icono:active {
+  transform: translateY(1px);
+}
+
+.icono.peligro {
+  color: var(--rojo);
+  background: var(--rojo-claro);
+}
+
+.icono.peligro:hover {
+  color: #fff;
+  background: var(--rojo);
+}
+
+
+/* ===== Responsive ===== */
+@media (max-width: 720px) {
+  .admin .formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .admin h1,
+  .titulo-seccion h1 {
+    font-size: 2rem;
+  }
+
+  .tabla {
+    min-width: 620px;
+  }
+}
+
+@media (max-width: 480px) {
+  .panel {
+    width: auto;
+    margin: 24px 16px;
+    padding: 28px 22px;
+  }
+
+  .admin .panel {
+    width: 100%;
+    margin: 0 0 1.5rem;
+    padding: 22px 18px;
+  }
+
+  .formulario .fila {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-imagen-cuerpo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin .acciones .boton {
+    flex: 1;
+  }
 }
